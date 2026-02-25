@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Jerusalem Transit &amp; Weather Dashboard</title>
+
+    <!-- PWA / Home Screen meta tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JLM Dashboard">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Settings gear button */
+        .settings-btn {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(51, 65, 85, 0.7);
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            font-size: 1.4rem;
+            border-radius: 50%;
+            width: 2.6rem;
+            height: 2.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            line-height: 1;
+        }
+        .settings-btn:active { opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Time and Date -->
+        <header class="header">
+            <div class="time-container">
+                <div class="current-time" id="currentTime">--:--</div>
+                <div class="current-date" id="currentDate">--</div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid: Bus (left) and Weather (right) -->
+        <div class="main-content">
+            <!-- Bus Arrivals Section (LEFT) -->
+            <section class="bus-section">
+                <h2>זמני הגעת אוטובוסים</h2>
+                <div class="station-info">
+                    <span id="stationName">טוען תחנה...</span>
+                    <span id="stationCode" class="station-code"></span>
+                </div>
+                <div class="bus-arrivals" id="busArrivals">
+                    <div class="loading">טוען מידע על אוטובוסים...</div>
+                </div>
+            </section>
+
+            <!-- Weather Section (RIGHT) -->
+            <section class="weather-section">
+                <h2>מזג האויר בירושלים</h2>
+                <div class="weather-display">
+                    <div class="weather-main">
+                        <div class="weather-icon" id="weatherIcon">☀️</div>
+                        <div class="weather-info">
+                            <div class="temperature" id="temperature">--°C</div>
+                            <div class="weather-description" id="weatherDescription">טוען...</div>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="weather-item">
+                            <span class="label">לחות:</span>
+                            <span id="humidity">--%</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">רוח:</span>
+                            <span id="windSpeed">-- km/h</span>
+                        </div>
+                        <div class="weather-item">
+                            <span class="label">עדכון אחרון:</span>
+                            <span id="weatherUpdateTime">--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forecast Section -->
+                <div class="forecast-section" id="forecastSection">
+                    <h3>תחזית ל-12 השעות הקרובות</h3>
+                    <div class="forecast-container" id="forecastContainer">
+                        <div class="loading">טוען תחזית...</div>
+                    </div>
+                    <div class="rain-alert" id="rainAlert"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Last Update Footer -->
+        <footer class="footer">
+            <div class="status">
+                <span id="statusMessage">מתחבר...</span>
+                <span class="separator">•</span>
+                <span id="lastUpdate">עדכון אחרון: --:--</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings gear button (bottom-left corner) -->
+    <button class="settings-btn" onclick="openConfigModal()" title="הגדרות">⚙️</button>
+
+    <!-- Configuration Modal -->
+    <div id="configModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>הגדרות</h3>
+            <label>
+                קוד תחנה:
+                <input type="text" id="stopCodeInput" placeholder="לדוגמה: 5851">
+            </label>
+            <label>
+                תדירות רענון (שניות):
+                <input type="number" id="refreshIntervalInput" placeholder="60" min="10" max="300">
+            </label>
+            <label>
+                Cloudflare Worker URL:
+                <input type="url" id="workerUrlInput" placeholder="https://jlm-dash.yourname.workers.dev">
+            </label>
+            <button onclick="saveConfig()">שמור</button>
+            <button onclick="closeConfigModal()">ביטול</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Register Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(reg => {
+                    console.log('Service Worker registered:', reg.scope);
+                }).catch(err => {
+                    console.warn('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

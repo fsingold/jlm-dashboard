@@ -1,0 +1,560 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1e3a8a;
+    --secondary-color: #3b82f6;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #334155;
+    --border-color: #475569;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.container {
+    max-width: 100vw;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Main Content Grid - Bus on left, Weather on right */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Header */
+.header {
+    background: var(--bg-card);
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.time-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-time {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+.current-date {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+/* Weather Section */
+.weather-section {
+    background: var(--bg-card);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.weather-section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+}
+
+.weather-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.weather-icon {
+    font-size: 6rem;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.temperature {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.weather-description {
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+}
+
+.weather-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.weather-item {
+    display: flex;
+    gap: 10px;
+    font-size: 1.3rem;
+}
+
+.weather-item .label {
+    color: var(--text-secondary);
+}
+
+.weather-item span:last-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Forecast Section */
+.forecast-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.forecast-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.forecast-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.forecast-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.forecast-container::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.forecast-container::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+
+.forecast-item {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 120px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s;
+}
+
+.forecast-item:hover {
+    transform: translateY(-3px);
+}
+
+.forecast-time {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.forecast-icon {
+    font-size: 2.5rem;
+    margin: 8px 0;
+}
+
+.forecast-temp {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 5px 0;
+}
+
+.forecast-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.forecast-rain {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.forecast-rain.has-rain {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.rain-alert {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+}
+
+.rain-alert.show {
+    display: block;
+    background: rgba(245, 158, 11, 0.2);
+    border: 2px solid var(--warning-color);
+    color: var(--warning-color);
+    animation: pulse 2s infinite;
+}
+
+/* Bus Section */
+.bus-section {
+    background: var(--bg-card);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    flex: 1;
+}
+
+.bus-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--success-color);
+    border-bottom: 2px solid var(--success-color);
+    padding-bottom: 10px;
+}
+
+.station-info {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+}
+
+.station-code {
+    margin-right: 10px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.bus-arrivals {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    min-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar */
+.bus-arrivals::-webkit-scrollbar {
+    width: 8px;
+}
+
+.bus-arrivals::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.bus-arrivals::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+
+.bus-arrivals::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+.bus-item {
+    background: var(--bg-secondary);
+    padding: 18px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid var(--success-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bus-item:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.bus-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.bus-line {
+    background: var(--success-color);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.bus-destination {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.bus-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.eta {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.eta.soon {
+    color: var(--warning-color);
+    animation: pulse 1s infinite;
+}
+
+.eta.arriving {
+    color: var(--danger-color);
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.arrival-time {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.loading, .error, .no-data {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.error {
+    color: var(--danger-color);
+}
+
+/* Footer */
+.footer {
+    background: var(--bg-card);
+    padding: 15px 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.separator {
+    color: var(--border-color);
+}
+
+#statusMessage.online {
+    color: var(--success-color);
+}
+
+#statusMessage.offline {
+    color: var(--danger-color);
+}
+
+/* Configuration Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    font-size: 1.8rem;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.modal-content button {
+    margin-top: 20px;
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-content button:first-of-type {
+    background: var(--success-color);
+    color: white;
+}
+
+.modal-content button:first-of-type:hover {
+    background: #059669;
+}
+
+.modal-content button:last-of-type {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.modal-content button:last-of-type:hover {
+    background: var(--border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .current-time {
+        font-size: 2.5rem;
+    }
+    
+    .current-date {
+        font-size: 1.2rem;
+    }
+    
+    .temperature {
+        font-size: 3.5rem;
+    }
+    
+    .weather-description {
+        font-size: 1.3rem;
+    }
+    
+    .bus-line {
+        font-size: 1.5rem;
+        min-width: 60px;
+        padding: 8px 15px;
+    }
+    
+    .bus-destination {
+        font-size: 1.2rem;
+    }
+    
+    .eta {
+        font-size: 1.5rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .container {
+        gap: 10px;
+    }
+    
+    .header, .weather-section, .bus-section, .footer {
+        padding: 15px 20px;
+    }
+    
+    .current-time {
+        font-size: 2rem;
+    }
+    
+    .temperature {
+        font-size: 3rem;
+    }
+}
