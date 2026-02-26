@@ -2,9 +2,8 @@
 const DEFAULT_CONFIG = {
     stopCode: '5851', // Default Jerusalem bus stop code
     refreshInterval: 60, // seconds
-    // Cloudflare Worker URL — replace after deploying cloudflare-worker/worker.js
-    // e.g. 'https://jlm-dash.yourname.workers.dev'
-    workerUrl: 'https://YOUR_WORKER.YOUR_SUBDOMAIN.workers.dev',
+    // Cloudflare Worker URL
+    workerUrl: 'https://jlm-dashboard.ingold.workers.dev',
     language: 'he' // Hebrew
 };
 
